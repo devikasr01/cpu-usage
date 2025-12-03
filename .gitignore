@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Models & outputs
+models/
+data/processed/
+
+# DVC cache (should not be in git, only in .dvcignore)
+# But keep .dvc/ and *.dvc files tracked in git
+# So remove *.dvc and .dvc/ from ignore list
+
+# OS
+.DS_Store
+
+# Logs & temp
+logs/
+tmp/
+/metrics.json

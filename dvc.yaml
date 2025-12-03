@@ -1,0 +1,30 @@
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py data/raw/MLOps_task2.csv data/processed/train.csv data/processed/test.csv ${split.test_size} ${split.random_state}
+    deps:
+      - src/data_preprocessing.py
+      - data/raw/MLOps_task2.csv
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - split.test_size
+  train:
+    cmd: python src/train.py data/processed/train.csv models/model.joblib params.yaml
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - params.yaml
+    outs:
+      - models/model.joblib
+    params:
+      - train.n_estimators
+      - train.max_depth
+  evaluate:
+    cmd: python src/evaluate.py data/processed/test.csv models/model.joblib metrics.json
+    deps:
+      - src/evaluate.py
+      - data/processed/test.csv
+      - models/model.joblib
+    metrics:
+      - metrics.json
